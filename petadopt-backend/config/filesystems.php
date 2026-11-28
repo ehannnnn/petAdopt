@@ -33,7 +33,7 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            'serve' => false, // dimatikan: disk ini dan disk public sama-sama akan melayani alamat /storage dan bentrok
             'throw' => false,
             'report' => false,
         ],
@@ -42,6 +42,7 @@ return [
             'driver' => 'local',
             'root' => storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            'serve' => true, // foto tetap bisa dibuka di hosting yang tidak bisa membuat tautan public/storage
             'visibility' => 'public',
             'throw' => false,
             'report' => false,
