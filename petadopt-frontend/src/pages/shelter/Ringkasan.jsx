@@ -26,7 +26,7 @@ function Chip({ titik, children }) {
 
 function Statistik({ judul, angka, ikon, children }) {
   return (
-    <div className="card flex flex-col justify-between p-6 transition hover:shadow-[0_12px_28px_-4px_rgba(127,86,217,0.12),0_4px_10px_-2px_rgba(16,24,40,0.06)]">
+    <div className="card flex flex-col p-6 transition hover:shadow-[0_12px_28px_-4px_rgba(127,86,217,0.12),0_4px_10px_-2px_rgba(16,24,40,0.06)]">
       <div className="mb-4 flex items-center justify-between gap-3">
         <span className="text-label-md text-on-surface-variant">{judul}</span>
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary-container text-primary">
