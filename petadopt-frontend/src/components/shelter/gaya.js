@@ -1,0 +1,2 @@
+// Gaya isian formulir panel shelter (lavender, tanpa garis tepi), sama dengan FormPengajuan dan ProfilSaya
+export const kolom = 'w-full rounded-2xl border-0 bg-brand-50 px-4 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500'

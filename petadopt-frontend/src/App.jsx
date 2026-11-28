@@ -1,5 +1,6 @@
-import { Link, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './auth'
+import AdminLayout from './components/AdminLayout'
 import PublicLayout from './components/PublicLayout'
 import { GuestOnly, RequireRole } from './components/RouteGuards'
 import { Spinner } from './components/ui'
@@ -10,25 +11,14 @@ import FormPengajuan from './pages/FormPengajuan'
 import DashboardAdopter from './pages/DashboardAdopter'
 import ProfilSaya from './pages/ProfilSaya'
 import Panduan from './pages/Panduan'
-
-// Halaman sementara, akan diganti di tahap berikutnya
-function Sementara({ judul }) {
-  const { user } = useAuth()
-  return (
-    <div className="mx-auto max-w-[1280px] p-8">
-      <h1 className="text-headline-lg">{judul}</h1>
-      {user ? (
-        <p className="mt-2 text-body-md text-on-surface-variant">
-          Berhasil masuk sebagai <b>{user.name}</b> ({user.role}).
-        </p>
-      ) : (
-        <p className="mt-2 text-body-md text-on-surface-variant">
-          Halaman ini menyusul di tahap berikutnya. <Link to="/masuk" className="font-semibold text-primary-container">Masuk</Link>
-        </p>
-      )}
-    </div>
-  )
-}
+import TidakDitemukan from './pages/TidakDitemukan'
+import DataHewan from './pages/shelter/DataHewan'
+import DetailPengajuan from './pages/shelter/DetailPengajuan'
+import FormHewan from './pages/shelter/FormHewan'
+import PengajuanMasuk from './pages/shelter/PengajuanMasuk'
+import ProfilShelter from './pages/shelter/ProfilShelter'
+import RiwayatAdopsi from './pages/shelter/RiwayatAdopsi'
+import Ringkasan from './pages/shelter/Ringkasan'
 
 export default function App() {
   const { loading } = useAuth()
@@ -42,6 +32,19 @@ export default function App() {
       <Route path="/lupa-sandi" element={<LupaSandi />} />
       <Route path="/atur-ulang-sandi" element={<AturUlangSandi />} />
 
+      {/* Panel shelter: menu samping + header sendiri (tanpa navbar publik) */}
+      <Route path="/shelter" element={<RequireRole role="admin_shelter"><AdminLayout /></RequireRole>}>
+        <Route index element={<Ringkasan />} />
+        <Route path="hewan" element={<DataHewan />} />
+        <Route path="hewan/tambah" element={<FormHewan />} />
+        <Route path="hewan/:id/ubah" element={<FormHewan />} />
+        <Route path="pengajuan" element={<PengajuanMasuk />} />
+        <Route path="pengajuan/:id" element={<DetailPengajuan />} />
+        <Route path="riwayat" element={<RiwayatAdopsi />} />
+        <Route path="profil" element={<ProfilShelter />} />
+        <Route path="*" element={<Navigate to="/shelter" replace />} />
+      </Route>
+
       {/* Halaman dengan navbar dan footer */}
       <Route element={<PublicLayout />}>
         <Route path="/" element={<Beranda />} />
@@ -51,8 +54,7 @@ export default function App() {
         <Route path="/hewan/:id/ajukan" element={<RequireRole role="adopter"><FormPengajuan /></RequireRole>} />
         <Route path="/dashboard" element={<RequireRole role="adopter"><DashboardAdopter /></RequireRole>} />
         <Route path="/profil" element={<RequireRole role="adopter"><ProfilSaya /></RequireRole>} />
-        <Route path="/shelter" element={<RequireRole role="admin_shelter"><Sementara judul="Dashboard Shelter" /></RequireRole>} />
-        <Route path="*" element={<Sementara judul="Halaman belum tersedia" />} />
+        <Route path="*" element={<TidakDitemukan />} />
       </Route>
     </Routes>
   )

@@ -24,3 +24,13 @@ export function useApi(path, params) {
 
   return { ...state, reload: load, setData: (data) => setState((s) => ({ ...s, data })) }
 }
+
+// Nilai baru dipakai setelah berhenti berubah sejenak, supaya pencarian tidak mengirim permintaan di setiap ketikan
+export function useTunda(nilai, ms = 400) {
+  const [tunda, setTunda] = useState(nilai)
+  useEffect(() => {
+    const t = setTimeout(() => setTunda(nilai), ms)
+    return () => clearTimeout(t)
+  }, [nilai, ms])
+  return tunda
+}

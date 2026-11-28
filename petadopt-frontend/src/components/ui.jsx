@@ -9,11 +9,11 @@ export function Icon({ name, className = '', fill = false }) {
 
 export function Logo({ className = '' }) {
   return (
-    <span className={`flex items-center gap-2 text-headline-sm text-primary-container ${className}`}>
+    <span className={`flex items-center gap-2 text-headline-sm text-slate-900 ${className}`}>
       <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-container text-white">
         <Icon name="pets" className="!text-xl" fill />
       </span>
-      PetAdopt
+      <span>Pet<span className="text-primary-container">Adopt</span></span>
     </span>
   )
 }
